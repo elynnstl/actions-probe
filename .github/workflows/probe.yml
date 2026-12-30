@@ -1,0 +1,29 @@
+name: Probe
+
+# A throwaway check of whether GitHub hands this account a runner at all.
+# No concurrency rule, no actions. Safe to delete with the repository.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ubuntu_latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
+
+  ubuntu_24_04:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
+
+  windows_latest:
+    runs-on: windows-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
